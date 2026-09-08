@@ -16,7 +16,7 @@ A lightweight Chrome extension and standalone background bridge that displays yo
 ## Requirements
 
 1. **Logitech G510** (or compatible Logitech GamePanel monochrome LCD keyboard).
-2. **Logitech Gaming Software (LGS)** installed on Windows (`C:\Program Files\Logitech Gaming Software\SDK\LCD\x64\LogitechLcd.dll`).
+2. **Logitech Gaming Software (LGS)** installed on Windows (`C:\\Program Files\\Logitech Gaming Software\\SDK\\LCD\\x64\\LogitechLcd.dll`).
 3. Google Chrome browser.
 
 ---
@@ -24,7 +24,7 @@ A lightweight Chrome extension and standalone background bridge that displays yo
 ## Installation & Setup
 
 ### 1. Download & Run the Companion Bridge
-1. Go to the [Releases](https://github.com/YOUR_GITHUB_USERNAME/ytm-logitech-g510-lcd/releases/latest) page.
+1. Go to the [Releases](https://github.com/ghostarrow/ytm-logitech-g510-lcd/releases/latest) page.
 2. Download `g510_bridge.exe`.
 3. Run `g510_bridge.exe` once. It will create a startup shortcut in your Windows Startup folder (`shell:startup`) and start listening locally on `127.0.0.1:8974`.
 
@@ -57,11 +57,27 @@ If you prefer running the Python bridge directly instead of using the precompile
 ```bash
 pip install flask flask-cors
 python g510_bridge.py
+```
 
 To compile your own executable:
 
+```bash
 pip install pyinstaller
 pyinstaller --noconsole --onefile --clean g510_bridge.py
+```
 
-License
+---
+
+## Support the Project
+
+This project is completely free and open source. If you find it useful and would like to support its ongoing maintenance and development:
+
+* 🔴 **Subscribe on YouTube:** Check out and subscribe to the [GhostArrow YouTube Channel](https://www.youtube.com/@GhostArrow).
+* ⭐ **Join or Super Thanks:** Become a channel member or drop a **Super Thanks** on any video.
+* ⭐ **Star the Repo:** If this tool helped you, giving this repository a star on GitHub is greatly appreciated!
+
+---
+
+## License
+
 This project is licensed under the MIT License - feel free to modify and distribute.
