@@ -1,0 +1,67 @@
+# YouTube Music to Logitech G510 LCD
+
+A lightweight Chrome extension and standalone background bridge that displays your currently playing YouTube Music track information directly on your **Logitech G510** monochrome GamePanel LCD (160x43) screen.
+
+---
+
+## Key Features
+
+* **Real-Time Track Display:** Shows track title and artist name on the LCD screen with horizontal text scrolling for long titles.
+* **Smart Applet Priority:** When playback stops or the tab closes, the bridge releases the display SDK so that other GamePanel applets (like MSI Afterburner hardware monitor or AIDA64) take over immediately.
+* **No Media Collisions:** Bound strictly to `music.youtube.com`. Videos playing on other tabs (such as X/Twitter, standard YouTube, or Reddit) will not overwrite or disrupt your music display.
+* **Zero Configuration:** The companion background executable automatically creates a Windows Startup shortcut on its first run and runs silently in the background.
+
+---
+
+## Requirements
+
+1. **Logitech G510** (or compatible Logitech GamePanel monochrome LCD keyboard).
+2. **Logitech Gaming Software (LGS)** installed on Windows (`C:\Program Files\Logitech Gaming Software\SDK\LCD\x64\LogitechLcd.dll`).
+3. Google Chrome browser.
+
+---
+
+## Installation & Setup
+
+### 1. Download & Run the Companion Bridge
+1. Go to the [Releases](https://github.com/YOUR_GITHUB_USERNAME/ytm-logitech-g510-lcd/releases/latest) page.
+2. Download `g510_bridge.exe`.
+3. Run `g510_bridge.exe` once. It will create a startup shortcut in your Windows Startup folder (`shell:startup`) and start listening locally on `127.0.0.1:8974`.
+
+### 2. Install the Chrome Extension
+* **From Chrome Web Store:** *(Link will be added here once published)*
+* **Manual / Developer Mode:**
+  1. Clone or download this repository.
+  2. Open Chrome and navigate to `chrome://extensions/`.
+  3. Enable **Developer mode** in the top-right corner.
+  4. Click **Load unpacked** and select the `extension` folder from this repo.
+
+### 3. Verify Logitech Gaming Software Settings
+1. Open **Logitech Gaming Software**.
+2. Click the gear icon (**Settings**) and navigate to the **GamePanel** tab.
+3. Ensure **"When a new display appears, switch to it automatically"** is checked.
+
+---
+
+## How It Works
+
+* **Extension (`content.js`):** Runs on `music.youtube.com`, polling the player bar metadata and sending HTTP POST requests to `http://127.0.0.1:8974/track`.
+* **Bridge (`g510_bridge.exe`):** A Flask server utilizing Python `ctypes` to interface directly with Logitech's 64-bit C++ LCD SDK (`LogitechLcd.dll`). It manages scrolling animation loops and unloads gracefully when playback ceases.
+
+---
+
+## Running from Source (Optional)
+
+If you prefer running the Python bridge directly instead of using the precompiled `.exe`:
+
+```bash
+pip install flask flask-cors
+python g510_bridge.py
+
+To compile your own executable:
+
+pip install pyinstaller
+pyinstaller --noconsole --onefile --clean g510_bridge.py
+
+License
+This project is licensed under the MIT License - feel free to modify and distribute.

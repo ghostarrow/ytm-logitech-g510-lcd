@@ -1,0 +1,5 @@
+build/
+dist/
+*.spec
+bridge_error.log
+__pycache__/

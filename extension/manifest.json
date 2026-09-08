@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Music to Logitech G510 LCD",
+  "version": "1.0.0",
+  "description": "Displays currently playing YouTube Music track information on the Logitech G510 GamePanel LCD screen via local companion bridge.",
+  "content_scripts": [
+    {
+      "matches": ["*://music.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
