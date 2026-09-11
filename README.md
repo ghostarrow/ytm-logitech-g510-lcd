@@ -83,7 +83,7 @@ This project is completely free and open source. If you find it useful and would
 
 * **v1.0.2:** Fixed permission denied errors on root/system drives by moving log files to `%APPDATA%`, and added dynamic startup shortcut overwriting.
 * **v1.0.1:** Added an initial 2-second hold pause and reduced horizontal scrolling speed for better readability.
-* **v1.0.0:** Initial release (YouTube Music player metadata bridge for Logitech G510 monochrome GamePanel LCD)[cite: 1].
+* **v1.0.0:** Initial release (YouTube Music player metadata bridge for Logitech G510 monochrome GamePanel LCD).
 
 ---
 
