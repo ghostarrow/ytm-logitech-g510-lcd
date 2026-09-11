@@ -81,6 +81,8 @@ def scroll_text(text, width=24, offset=0):
 def lcd_loop():
     offset = 0
     is_initialized = False
+    current_track_id = ""
+    pause_counter = 0
 
     while True:
         with state_lock:
@@ -98,19 +100,35 @@ def lcd_loop():
                 is_initialized = lcd.LogiLcdInit("YT Music", LOGI_LCD_TYPE_MONO)
                 time.sleep(0.1)
 
+            # Reset offset and pause scrolling on track change
+            track_identifier = f"{title}_{artist}"
+            if track_identifier != current_track_id:
+                current_track_id = track_identifier
+                offset = 0
+                pause_counter = 8  # 8 iterations * 0.28s ~= 2.2 seconds initial pause
+
             if is_initialized and lcd.LogiLcdIsConnected(LOGI_LCD_TYPE_MONO):
                 lcd.LogiLcdMonoSetText(0, "YouTube Music")
                 lcd.LogiLcdMonoSetText(1, scroll_text(title, 24, offset))
                 lcd.LogiLcdMonoSetText(2, scroll_text(artist, 24, offset))
                 lcd.LogiLcdMonoSetText(3, "")
                 lcd.LogiLcdUpdate()
-                offset += 1
+
+                # Decrement initial hold before starting horizontal scroll
+                if pause_counter > 0:
+                    pause_counter -= 1
+                else:
+                    offset += 1
+
+            # Scrolling delay interval for readable animation speed
+            time.sleep(0.28)
         else:
             if is_initialized:
                 # Release LCD to yield priority back to other apps (e.g., MSI Afterburner)
                 lcd.LogiLcdShutdown()
                 is_initialized = False
                 offset = 0
+                current_track_id = ""
 
             time.sleep(0.35)
 
