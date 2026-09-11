@@ -13,10 +13,16 @@ if getattr(sys, 'frozen', False):
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
 
-# Configure output logging
-log_file = os.path.join(base_dir, "bridge_error.log")
-sys.stdout = open(log_file, "a", buffering=1, encoding="utf-8")
-sys.stderr = sys.stdout
+# Configure a safe writable directory for logging in %APPDATA%
+appdata_dir = os.path.join(os.environ.get("APPDATA", base_dir), "G510_YTM_Bridge")
+os.makedirs(appdata_dir, exist_ok=True)
+log_file = os.path.join(appdata_dir, "bridge_error.log")
+
+try:
+    sys.stdout = open(log_file, "a", buffering=1, encoding="utf-8")
+    sys.stderr = sys.stdout
+except Exception:
+    pass
 
 def add_to_startup():
     """Creates or updates the shortcut in Windows Startup to always point to the current EXE."""
