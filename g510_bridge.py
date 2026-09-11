@@ -19,30 +19,30 @@ sys.stdout = open(log_file, "a", buffering=1, encoding="utf-8")
 sys.stderr = sys.stdout
 
 def add_to_startup():
-    """Creates a shortcut in the Windows Startup folder when running as a compiled EXE."""
+    """Creates or updates the shortcut in Windows Startup to always point to the current EXE."""
     if getattr(sys, 'frozen', False):
         exe_path = sys.executable
         startup_dir = os.path.join(os.environ["APPDATA"], r"Microsoft\Windows\Start Menu\Programs\Startup")
         shortcut_path = os.path.join(startup_dir, "G510_YTM_Bridge.lnk")
 
-        if not os.path.exists(shortcut_path):
-            try:
-                ps_command = (
-                    f"$ws = New-Object -ComObject WScript.Shell; "
-                    f"$s = $ws.CreateShortcut('{shortcut_path}'); "
-                    f"$s.TargetPath = '{exe_path}'; "
-                    f"$s.WorkingDirectory = '{base_dir}'; "
-                    f"$s.Description = 'G510 YouTube Music Bridge'; "
-                    f"$s.Save()"
-                )
-                subprocess.run(
-                    ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_command],
-                    creationflags=subprocess.CREATE_NO_WINDOW,
-                    check=True
-                )
-                print("[Startup] Shortcut successfully created.")
-            except Exception as e:
-                print(f"[Error] Failed to create startup shortcut: {e}")
+        try:
+            # Overwrite shortcut so it always points to the newly launched location
+            ps_command = (
+                f"$ws = New-Object -ComObject WScript.Shell; "
+                f"$s = $ws.CreateShortcut('{shortcut_path}'); "
+                f"$s.TargetPath = '{exe_path}'; "
+                f"$s.WorkingDirectory = '{base_dir}'; "
+                f"$s.Description = 'G510 YouTube Music Bridge'; "
+                f"$s.Save()"
+            )
+            subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_command],
+                creationflags=subprocess.CREATE_NO_WINDOW,
+                check=True
+            )
+            print("[Startup] Shortcut successfully updated to current location.")
+        except Exception as e:
+            print(f"[Error] Failed to update startup shortcut: {e}")
 
 # Load Logitech LCD SDK
 LCD_DLL_PATH = r"C:\Program Files\Logitech Gaming Software\SDK\LCD\x64\LogitechLcd.dll"

@@ -27,20 +27,20 @@ A lightweight Chrome extension and standalone background bridge that displays yo
 1. Go to the [Releases](https://github.com/ghostarrow/ytm-logitech-g510-lcd/releases/latest) page.
 2. Download `g510_bridge.exe`.
 3. **Important:** Move `g510_bridge.exe` to a permanent folder where you won't delete it (for example: `C:\Program Files\G510_Bridge` or inside your `Documents` folder). **Do not delete this file after running**, as the background service runs directly from this location.
-4. Run `g510_bridge.exe` once. It will automatically create a startup shortcut in your Windows Startup folder (`shell:startup`) and start listening locally on `127.0.0.1:8974`[cite: 1, 2].
+4. Run `g510_bridge.exe` once. It will automatically create a startup shortcut in your Windows Startup folder (`shell:startup`) and start listening locally on `127.0.0.1:8974`.
 
 ### 2. Install the Chrome Extension
-* **From Chrome Web Store:** *(https://chromewebstore.google.com/detail/youtube-music-to-logitech/befbkebjjciipkbfakngmahbpmdffbfa)*
-* **Manual / Developer Mode:**[cite: 1]
-  1. Clone or download this repository[cite: 1].
-  2. Open Chrome and navigate to `chrome://extensions/`[cite: 1].
-  3. Enable **Developer mode** in the top-right corner[cite: 1].
-  4. Click **Load unpacked** and select the `extension` folder from this repo[cite: 1].
+* **From Chrome Web Store:** [Get YouTube Music to Logitech G510 LCD on Chrome Web Store](https://chromewebstore.google.com/detail/youtube-music-to-logitech/befkbejjciipkbfakngmahbpmdffbfa)
+* **Manual / Developer Mode:**
+  1. Clone or download this repository.
+  2. Open Chrome and navigate to `chrome://extensions/`.
+  3. Enable **Developer mode** in the top-right corner.
+  4. Click **Load unpacked** and select the `extension` folder from this repo.
 
 ### 3. Verify Logitech Gaming Software Settings
-1. Open **Logitech Gaming Software**[cite: 1].
-2. Click the gear icon (**Settings**) and navigate to the **GamePanel** tab[cite: 1].
-3. Ensure **"When a new display appears, switch to it automatically"** is checked[cite: 1].
+1. Open **Logitech Gaming Software**.
+2. Click the gear icon (**Settings**) and navigate to the **GamePanel** tab.
+3. Ensure **"When a new display appears, switch to it automatically"** is checked.
 
 ---
 
