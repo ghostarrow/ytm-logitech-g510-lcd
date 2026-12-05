@@ -18,6 +18,7 @@ A lightweight Chrome extension and standalone background bridge that displays yo
 1. **Logitech G510** (or compatible Logitech GamePanel monochrome LCD keyboard).
 2. **Logitech Gaming Software (LGS)** installed on Windows (`C:\\Program Files\\Logitech Gaming Software\\SDK\\LCD\\x64\\LogitechLcd.dll`).
 3. Google Chrome browser.
+4. **Apps on device** must be enabled for YouTube Music in Chrome.
 
 ---
 
@@ -41,6 +42,19 @@ A lightweight Chrome extension and standalone background bridge that displays yo
 1. Open **Logitech Gaming Software**.
 2. Click the gear icon (**Settings**) and navigate to the **GamePanel** tab.
 3. Ensure **"When a new display appears, switch to it automatically"** is checked.
+
+---
+
+### Required Permission: "Apps on device"
+For the extension to communicate with the local companion app and send track info to your Logitech G510 LCD screen, **Apps on device** must be enabled for YouTube Music.
+
+#### How to enable "Apps on device" in Chrome:
+1. Open **music.youtube.com** and make sure a track is loaded or playing.
+2. Click the **Tune / Site settings icon** (sliders icon) on the left side of the address bar.
+3. Toggle **Apps on device** **ON** (blue).
+4. If Chrome asks to apply the changes, reload the `music.youtube.com` tab (**F5** or **Ctrl+R**).
+
+> **Tip:** If the companion app still does not receive updates, click **Reset permissions** in the same menu, toggle **Apps on device** back **ON**, refresh the page, and verify that the local companion app is running.
 
 ---
 
