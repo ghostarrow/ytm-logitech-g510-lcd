@@ -87,9 +87,10 @@ pyinstaller --noconsole --onefile --clean g510_bridge.py
 
 This project is completely free and open source. If you find it useful and would like to support its ongoing maintenance and development:
 
-* 🔴 **Subscribe on YouTube:** Check out and subscribe to the [GhostArrow YouTube Channel](https://www.youtube.com/@GhostArrowCom).
-* ⭐ **Join or Super Thanks:** Become a channel member or drop a **Super Thanks** on any video.
-* ⭐ **Star the Repo:** If this tool helped you, giving this repository a star on GitHub is greatly appreciated!
+- ☕ **Buy Me a Coffee:** Support the project on [Buy Me a Coffee](https://buymeacoffee.com/ghostarrow).
+- 🔴 **Subscribe on YouTube:** Check out and subscribe to the [GhostArrow YouTube Channel](https://www.youtube.com/@GhostArrowCom).
+- ⭐ **Join or Super Thanks:** Become a channel member or drop a **Super Thanks** on any video.
+- ⭐ **Star the Repo:** If this tool helped you, giving this repository a star on GitHub is greatly appreciated!
 
 ---
 
